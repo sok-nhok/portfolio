@@ -542,6 +542,13 @@
       link.rel = 'stylesheet';
       link.href = 'assets/vendor/maplibre/maplibre-gl.css?v=6.11.2';
       document.head.append(link);
+      // Fetch MapLibre in parallel with skillmap.js, instead of only after skillmap.js has parsed
+      ['maplibre-gl.mjs', 'maplibre-gl-shared.mjs'].forEach((f) => {
+        const pre = document.createElement('link');
+        pre.rel = 'modulepreload';
+        pre.href = `assets/vendor/maplibre/${f}`;
+        document.head.append(pre);
+      });
       import(`./assets/skillmap.js?v=${V}`)
         .then((m) => m.initSkillMap({ root: map, reduce, isDark }))
         .catch((err) => { console.error(err); map.classList.add('is-nomap'); document.getElementById('smViewport')?.classList.remove('is-loading'); });
@@ -549,6 +556,13 @@
     if ('IntersectionObserver' in window) {
       const near = new IntersectionObserver((e) => { if (e[0].isIntersecting) { start(); near.disconnect(); } }, { rootMargin: '900px 0px' });
       near.observe(map);
+      // Once the page has settled, load the map in the background so it is ready before
+      // anyone scrolls to it (skipped on Save-Data or 2G, where it waits for the scroll)
+      const net = navigator.connection;
+      if (!(net && (net.saveData || /2g/.test(net.effectiveType || '')))) {
+        const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 1500));
+        if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+      }
     } else start();
 
     // Pins drop in when the map scrolls into view

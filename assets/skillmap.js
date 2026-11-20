@@ -322,17 +322,22 @@ export function initSkillMap({ root: map, reduce, isDark }) {
     }
     return out;
   };
+  // Cached per pin and per spot (keepOnLand may move a pin after its route was fetched).
+  // The first request to the router pays for DNS + TLS, so give it time instead of
+  // giving up early; a failed request is forgotten so the next click retries.
   const roadRoute = (f) => {
-    if (roads.has(f.i)) return roads.get(f.i);
+    const key = `${f.i}@${f.ll}`;
+    if (roads.has(key)) return roads.get(key);
     const url = `https://router.project-osrm.org/route/v1/foot/${HOME[0]},${HOME[1]};${f.ll[0]},${f.ll[1]}?overview=full&geometries=geojson`;
     const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 2500);
+    const t = setTimeout(() => ctl.abort(), 6000);
+    const end = f.ll;
     const p = fetch(url, { signal: ctl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((j) => [HOME, ...j.routes[0].geometry.coordinates, f.ll])
-      .catch(() => { roads.delete(f.i); return null; })
+      .then((j) => [HOME, ...j.routes[0].geometry.coordinates, end])
+      .catch(() => { roads.delete(key); return null; })
       .finally(() => clearTimeout(t));
-    roads.set(f.i, p);
+    roads.set(key, p);
     return p;
   };
   // Draw the line growing from home to the pin
@@ -366,8 +371,7 @@ export function initSkillMap({ root: map, reduce, isDark }) {
 
   // ---------- Detail side panel (left on wide screens, bottom sheet on phones) ----------
   let selected = null, routeToken = null;
-  const ROUTE_WAIT = 900;
-  const $ = (q) => card.querySelector(q);
+  const $ =(q) => card.querySelector(q);
   const wide = () => vp.clientWidth >= 720;
   const relabel = () => card.querySelectorAll('[data-t]').forEach((n) => { n.textContent = TX(n.dataset.t); });
   const fill = (f) => {
@@ -389,14 +393,13 @@ export function initSkillMap({ root: map, reduce, isDark }) {
     $('.sm-panel__tags').innerHTML = d.uses.map((u) => `<li>${u}</li>`).join('');
     relabel();
   };
+  // Wait for the real road route; the drawn curve is only a fallback when the router fails
   const route = (f) => {
     clearRoute();
     const token = (routeToken = {});
-    const wait = new Promise((r) => setTimeout(() => r(null), ROUTE_WAIT));
-    Promise.race([roadRoute(f), wait]).then((pts) => {
+    roadRoute(f).then((pts) => {
       if (selected !== f || routeToken !== token) return;
-      const line = pts || curve(HOME, f.ll);
-      drawRoute(line, css(GROUPS[f.g].c));
+      drawRoute(pts || curve(HOME, f.ll), css(GROUPS[f.g].c));
     });
   };
   const select = (f) => {
@@ -419,6 +422,13 @@ export function initSkillMap({ root: map, reduce, isDark }) {
   feats.forEach((f) => {
     f.pin.addEventListener('click', (e) => { e.stopPropagation(); select(selected === f ? null : f); });
     f.wrap.addEventListener('mousedown', (e) => e.stopPropagation());
+    // Start fetching the route before the click lands: after a short hover (so sweeping
+    // the mouse across the map doesn't flood the router), on press, or on keyboard focus
+    let hover;
+    f.pin.addEventListener('pointerenter', () => { hover = setTimeout(() => roadRoute(f), 120); });
+    f.pin.addEventListener('pointerleave', () => clearTimeout(hover));
+    f.pin.addEventListener('pointerdown', () => roadRoute(f));
+    f.pin.addEventListener('focus', () => roadRoute(f));
   });
   lmap.on('click', () => select(null));
   $('.sm-panel__x').addEventListener('click', () => select(null));
