@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
   <link rel="preconnect" href="https://router.project-osrm.org" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Suwannaphum:wght@400;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=69" />
+  <link rel="stylesheet" href="styles.css?v=70" />
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -138,7 +138,7 @@
     <!-- ABOUT -->
     <section class="section" id="about">
       <div class="container">
-        <h2 class="label reveal" data-i18n="l1">01 / About</h2>
+        <h2 class="label reveal" data-i18n="l1">About</h2>
         <div class="about__grid">
           <div>
             <p class="statement reveal" data-i18n="statement">
@@ -157,27 +157,24 @@
     <!-- EXPERIENCE -->
     <section class="section section--tint" id="experience">
       <div class="container">
-        <h2 class="label reveal" data-i18n="l3">02 / Experience &amp; selected previews work</h2>
+        <h2 class="label reveal" data-i18n="l3">Experience</h2>
         <!-- Work, newest first, with the projects from each job under it (schools are in Education below).
              Screenshots: assets/projects/<name>.webp (16:10), named in each row. A missing file shows a placeholder in the row's line color. -->
         <span id="pvLabel" hidden data-i18n="preview">Open preview:</span>
         <ol class="route">
-          <li class="reveal">
+          <li>
             <div class="route__job">
               <img class="route__logo" src="assets/work/dgc.png" width="128" height="128" alt="Digital Government Committee logo" loading="lazy" />
               <div><div class="route__head"><h3 data-i18n="dgcTitle">Web Developer</h3><span class="route__when" data-i18n="dgcWhen">2023 — Present</span></div><p><a class="route__org" href="https://dgc.gov.kh/en" target="_blank" rel="noopener" data-tip-en="Visit the DGC website ↗" data-tip-km="ចូលមើលគេហទំព័រ DGC ↗"><span data-i18n="dgcOrg">Digital Government Committee (DGC)</span> ↗</a></p></div>
             </div>
             <div class="projects">
-              <article class="project reveal">
-                <span class="project__no mono">01</span>
-                <button class="project__thumb" type="button" data-icon="box" aria-labelledby="pvLabel p10t"></button>
+              <article class="project">
                 <div class="project__main"><h3 id="p10t" data-i18n="p10">Logistics Gateway rebuild</h3><p class="project__desc" data-i18n="p10d">Rebuilt the legacy Windows Forms Logistics Gateway into a high-performance Single Page Application (SPA) using Vue, Pinia, and Tailwind, reducing system lag, cutting out redundant legacy workflows, and streamlining core logistics tasks for faster end-to-end execution.</p></div>
-                <ul class="project__tech" aria-label="Tech: Vue, Pinia, Tailwind"><li tabindex="0" data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li tabindex="0" data-name="Pinia"><img src="assets/icons/pinia.svg" alt="" width="18" height="18" loading="lazy" /><span>Pinia</span></li><li tabindex="0" data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
-                <span class="project__role mono" data-i18n="role_front">Front end</span>
+                <ul class="project__tech" aria-label="Tech: Vue, Pinia, Tailwind"><li data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li data-name="Pinia"><img src="assets/icons/pinia.svg" alt="" width="18" height="18" loading="lazy" /><span>Pinia</span></li><li data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
+                <span class="project__role" data-i18n="role_front">Front end</span>
               </article>
-              <article class="project reveal">
-                <span class="project__no mono">02</span>
-                <button class="project__thumb" type="button" data-icon="store" aria-labelledby="pvLabel p7t"></button>
+              <article class="project">
+                <button class="project__thumb" type="button" aria-labelledby="pvLabel p7t"><img src="assets/projects/ceyfa-products.webp" width="1600" height="846" alt="" loading="lazy" decoding="async" /></button>
                 <template class="project__gallery">
                   <img src="assets/projects/ceyfa-products.webp" width="1600" height="846" alt="Product listing with categories" data-alt-km="បញ្ជីផលិតផល តាមប្រភេទ" />
                   <img src="assets/projects/ceyfa-product.webp" width="1600" height="867" alt="Product detail page" data-alt-km="ទំព័រព័ត៌មានលម្អិតផលិតផល" />
@@ -188,12 +185,11 @@
                   <img src="assets/projects/ceyfa-unavailable.webp" width="907" height="211" alt="A shared post that is no longer available" data-alt-km="ការចែករំលែកដែលលែងមាន" />
                 </template>
                 <div class="project__main"><h3 id="p7t"><a class="project__link" href="https://lsp-web-dev.digocam.com/store" target="_blank" rel="noopener"><span data-i18n="p7">CEYFA social platform</span> ↗</a></h3><p class="project__desc" data-i18n="p7d">A social platform for the Cambodian Economic Youth Federation Association. I built most of the web front end and some back-end APIs on a tight deadline, using an AI-assisted workflow. I owned the architecture, code review and testing, and added Google reCAPTCHA v3 to stop bots.</p></div>
-                <ul class="project__tech" aria-label="Tech: Vue, TypeScript, Tailwind, ASP.NET, Entity Framework, reCAPTCHA v3"><li tabindex="0" data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li tabindex="0" data-name="TypeScript"><img src="assets/icons/typescript.svg" alt="" width="18" height="18" loading="lazy" /><span>TypeScript</span></li><li tabindex="0" data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li><li tabindex="0" data-name="ASP.NET"><img src="assets/icons/dotnet.svg" alt="" width="18" height="18" loading="lazy" /><span>ASP.NET</span></li><li tabindex="0" data-name="Entity Framework"><img src="assets/icons/entityframework.svg" alt="" width="18" height="18" loading="lazy" /><span>Entity Framework</span></li><li tabindex="0" data-name="reCAPTCHA v3"><img src="assets/icons/recaptcha.svg" alt="" width="18" height="18" loading="lazy" /><span>reCAPTCHA v3</span></li></ul>
-                <span class="project__role mono" data-i18n="role_frontapi">Front end · API</span>
+                <ul class="project__tech" aria-label="Tech: Vue, TypeScript, Tailwind, ASP.NET, Entity Framework, reCAPTCHA v3"><li data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li data-name="TypeScript"><img src="assets/icons/typescript.svg" alt="" width="18" height="18" loading="lazy" /><span>TypeScript</span></li><li data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li><li data-name="ASP.NET"><img src="assets/icons/dotnet.svg" alt="" width="18" height="18" loading="lazy" /><span>ASP.NET</span></li><li data-name="Entity Framework"><img src="assets/icons/entityframework.svg" alt="" width="18" height="18" loading="lazy" /><span>Entity Framework</span></li><li data-name="reCAPTCHA v3"><img src="assets/icons/recaptcha.svg" alt="" width="18" height="18" loading="lazy" /><span>reCAPTCHA v3</span></li></ul>
+                <span class="project__role" data-i18n="role_frontapi">Front end · API</span>
               </article>
-              <article class="project reveal">
-                <span class="project__no mono">03</span>
-                <button class="project__thumb" type="button" data-icon="map" aria-labelledby="pvLabel p1t"></button>
+              <article class="project">
+                <button class="project__thumb" type="button" aria-labelledby="pvLabel p1t"><img src="assets/projects/air-quality-map.webp" width="1600" height="865" alt="" loading="lazy" decoding="async" /></button>
                 <!-- Extra screenshots for the preview (a <template> so they only load when it opens) -->
                 <template class="project__gallery">
                   <img src="assets/projects/air-quality-map.webp" width="1600" height="865" alt="The map with a station’s air-quality popup" data-alt-km="ផែនទី និងព័ត៌មានគុណភាពខ្យល់របស់ស្ថានីយមួយ" />
@@ -202,63 +198,52 @@
                   <img src="assets/projects/air-quality-facebook.webp" width="637" height="632" alt="Link preview when shared to Facebook" data-alt-km="តំណដែលចែករំលែកទៅ Facebook" />
                 </template>
                 <div class="project__main"><h3 id="p1t"><a class="project__link" href="https://airquality.moe.gov.kh/home" target="_blank" rel="noopener"><span data-i18n="p1">Air quality map of Cambodia</span> ↗</a></h3><p class="project__desc" data-i18n="p1d">Google Maps with live air-quality markers. Each marker’s details can be shared straight to Facebook and Telegram as a dynamic link preview.</p></div>
-                <ul class="project__tech" aria-label="Tech: Vue, Node.js, Google Maps, Tailwind, CSS"><li tabindex="0" data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li tabindex="0" data-name="Node.js"><img src="assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Node.js</span></li><li tabindex="0" data-name="Google Maps"><img src="assets/icons/googlemaps.svg" alt="" width="18" height="18" loading="lazy" /><span>Google Maps</span></li><li tabindex="0" data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li><li tabindex="0" data-name="CSS"><img src="assets/icons/css3.svg" alt="" width="18" height="18" loading="lazy" /><span>CSS</span></li></ul>
-                <span class="project__role mono" data-i18n="role_solo">Solo</span>
+                <ul class="project__tech" aria-label="Tech: Vue, Node.js, Google Maps, Tailwind, CSS"><li data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li data-name="Node.js"><img src="assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Node.js</span></li><li data-name="Google Maps"><img src="assets/icons/googlemaps.svg" alt="" width="18" height="18" loading="lazy" /><span>Google Maps</span></li><li data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li><li data-name="CSS"><img src="assets/icons/css3.svg" alt="" width="18" height="18" loading="lazy" /><span>CSS</span></li></ul>
+                <span class="project__role" data-i18n="role_solo">Solo</span>
               </article>
-              <article class="project reveal">
-                <span class="project__no mono">04</span>
-                <button class="project__thumb" type="button" data-icon="signal" aria-labelledby="pvLabel p3t"></button>
+              <article class="project">
                 <div class="project__main"><h3 id="p3t" data-i18n="p3">Internet connection points map</h3><p class="project__desc" data-i18n="p3d">A map of internet connection points across the country. My main work: loading a huge number of markers without freezing or crashing the browser.</p></div>
-                <ul class="project__tech" aria-label="Tech: Vue, Pinia, OpenStreetMap, Tailwind"><li tabindex="0" data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li tabindex="0" data-name="Pinia"><img src="assets/icons/pinia.svg" alt="" width="18" height="18" loading="lazy" /><span>Pinia</span></li><li tabindex="0" data-name="OpenStreetMap"><img src="assets/icons/openstreetmap.svg" alt="" width="18" height="18" loading="lazy" /><span>OpenStreetMap</span></li><li tabindex="0" data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
-                <span class="project__role mono" data-i18n="role_front">Front end</span>
+                <ul class="project__tech" aria-label="Tech: Vue, Pinia, OpenStreetMap, Tailwind"><li data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li data-name="Pinia"><img src="assets/icons/pinia.svg" alt="" width="18" height="18" loading="lazy" /><span>Pinia</span></li><li data-name="OpenStreetMap"><img src="assets/icons/openstreetmap.svg" alt="" width="18" height="18" loading="lazy" /><span>OpenStreetMap</span></li><li data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
+                <span class="project__role" data-i18n="role_front">Front end</span>
               </article>
-              <article class="project reveal">
-                <span class="project__no mono">05</span>
-                <button class="project__thumb" type="button" data-icon="leaf" aria-labelledby="pvLabel p2t"></button>
+              <article class="project">
                 <div class="project__main"><h3 id="p2t" data-i18n="p2">Environment map</h3><p class="project__desc" data-i18n="p2d">Environmental data layers served from GeoServer and drawn on OpenStreetMap. I built the whole front end.</p></div>
-                <ul class="project__tech" aria-label="Tech: Vue, Pinia, OpenStreetMap, GeoServer, Tailwind"><li tabindex="0" data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li tabindex="0" data-name="Pinia"><img src="assets/icons/pinia.svg" alt="" width="18" height="18" loading="lazy" /><span>Pinia</span></li><li tabindex="0" data-name="OpenStreetMap"><img src="assets/icons/openstreetmap.svg" alt="" width="18" height="18" loading="lazy" /><span>OpenStreetMap</span></li><li tabindex="0" data-name="GeoServer"><img src="assets/icons/geoserver.svg" alt="" width="18" height="18" loading="lazy" /><span>GeoServer</span></li><li tabindex="0" data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
-                <span class="project__role mono" data-i18n="role_front">Front end</span>
+                <ul class="project__tech" aria-label="Tech: Vue, Pinia, OpenStreetMap, GeoServer, Tailwind"><li data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li data-name="Pinia"><img src="assets/icons/pinia.svg" alt="" width="18" height="18" loading="lazy" /><span>Pinia</span></li><li data-name="OpenStreetMap"><img src="assets/icons/openstreetmap.svg" alt="" width="18" height="18" loading="lazy" /><span>OpenStreetMap</span></li><li data-name="GeoServer"><img src="assets/icons/geoserver.svg" alt="" width="18" height="18" loading="lazy" /><span>GeoServer</span></li><li data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
+                <span class="project__role" data-i18n="role_front">Front end</span>
               </article>
-              <article class="project reveal">
-                <span class="project__no mono">06</span>
-                <button class="project__thumb" type="button" data-icon="form" aria-labelledby="pvLabel p4t"></button>
+              <article class="project">
                 <div class="project__main"><h3 id="p4t" data-i18n="p4">Court data entry system</h3><p class="project__desc" data-i18n="p4d">Data entry screens and forms for court records, built for fast, accurate everyday input.</p></div>
-                <ul class="project__tech" aria-label="Tech: Vue, Pinia, Tailwind"><li tabindex="0" data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li tabindex="0" data-name="Pinia"><img src="assets/icons/pinia.svg" alt="" width="18" height="18" loading="lazy" /><span>Pinia</span></li><li tabindex="0" data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
-                <span class="project__role mono" data-i18n="role_front">Front end</span>
+                <ul class="project__tech" aria-label="Tech: Vue, Pinia, Tailwind"><li data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li data-name="Pinia"><img src="assets/icons/pinia.svg" alt="" width="18" height="18" loading="lazy" /><span>Pinia</span></li><li data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
+                <span class="project__role" data-i18n="role_front">Front end</span>
               </article>
             </div>
           </li>
-          <li class="reveal">
+          <li>
             <div class="route__job">
               <span class="route__logo route__logo--icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18M10.5 12.5v1.5h3v-1.5"/></svg></span>
               <div><div class="route__head"><h3 data-i18n="z1Title">Back-end Web Developer</h3><span class="route__when">2022 — 2023</span></div><p data-i18n="z1Org">Z1 Flexible Solution · 3-month internship, then 7 months on staff</p></div>
             </div>
             <div class="projects">
-              <article class="project reveal">
-                <span class="project__no mono">07</span>
-                <button class="project__thumb" type="button" data-icon="shield" aria-labelledby="pvLabel p8t"></button>
+              <article class="project">
                 <div class="project__main"><h3 id="p8t" data-i18n="p8">Data-fix tool for support</h3><p class="project__desc" data-i18n="p8d">An internal tool that lets a few approved support staff fix wrong data fast in urgent cases. The main system couldn’t do this. I built it with Laravel Backpack and focused on permissions and security.</p></div>
-                <ul class="project__tech" aria-label="Tech: Laravel Backpack, PHP, SQL"><li tabindex="0" data-name="Laravel Backpack"><img src="assets/icons/laravel.svg" alt="" width="18" height="18" loading="lazy" /><span>Laravel Backpack</span></li><li tabindex="0" data-name="PHP"><img src="assets/icons/php.svg" alt="" width="18" height="18" loading="lazy" /><span>PHP</span></li><li tabindex="0" data-name="SQL"><img src="assets/icons/database.svg" alt="" width="18" height="18" loading="lazy" /><span>SQL</span></li></ul>
-                <span class="project__role mono" data-i18n="role_full">Full stack</span>
+                <ul class="project__tech" aria-label="Tech: Laravel Backpack, PHP, SQL"><li data-name="Laravel Backpack"><img src="assets/icons/laravel.svg" alt="" width="18" height="18" loading="lazy" /><span>Laravel Backpack</span></li><li data-name="PHP"><img src="assets/icons/php.svg" alt="" width="18" height="18" loading="lazy" /><span>PHP</span></li><li data-name="SQL"><img src="assets/icons/database.svg" alt="" width="18" height="18" loading="lazy" /><span>SQL</span></li></ul>
+                <span class="project__role" data-i18n="role_full">Full stack</span>
               </article>
-              <article class="project reveal">
-                <span class="project__no mono">08</span>
-                <button class="project__thumb" type="button" data-icon="layers" aria-labelledby="pvLabel p9t"></button>
+              <article class="project">
                 <div class="project__main"><h3 id="p9t" data-i18n="p9">Indication Plus</h3><p class="project__desc" data-i18n="p9d">I added features to Indication Plus, a big system built with Laravel Backpack. It was my first large project, with a solid structure and a Scrum team.</p></div>
-                <ul class="project__tech" aria-label="Tech: Laravel Backpack, PHP"><li tabindex="0" data-name="Laravel Backpack"><img src="assets/icons/laravel.svg" alt="" width="18" height="18" loading="lazy" /><span>Laravel Backpack</span></li><li tabindex="0" data-name="PHP"><img src="assets/icons/php.svg" alt="" width="18" height="18" loading="lazy" /><span>PHP</span></li></ul>
-                <span class="project__role mono" data-i18n="role_contrib">Contributor</span>
+                <ul class="project__tech" aria-label="Tech: Laravel Backpack, PHP"><li data-name="Laravel Backpack"><img src="assets/icons/laravel.svg" alt="" width="18" height="18" loading="lazy" /><span>Laravel Backpack</span></li><li data-name="PHP"><img src="assets/icons/php.svg" alt="" width="18" height="18" loading="lazy" /><span>PHP</span></li></ul>
+                <span class="project__role" data-i18n="role_contrib">Contributor</span>
               </article>
             </div>
           </li>
-          <li class="reveal">
+          <li>
             <div class="route__job">
               <span class="route__logo route__logo--icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
               <div><div class="route__head"><h3 data-i18n="freeTitle">Freelance &amp; side projects</h3></div></div>
             </div>
             <div class="projects">
-              <article class="project reveal">
-                <span class="project__no mono">09</span>
-                <button class="project__thumb" type="button" data-icon="truck" aria-labelledby="pvLabel p6t"></button>
+              <article class="project">
+                <button class="project__thumb" type="button" aria-labelledby="pvLabel p6t"><img src="assets/projects/sana-trips.webp" width="1600" height="860" alt="" loading="lazy" decoding="async" /></button>
                 <template class="project__gallery">
                   <img src="assets/projects/sana-trips.webp" width="1600" height="860" alt="Trip list for delivery planning" data-alt-km="បញ្ជីដំណើរ សម្រាប់រៀបចំការដឹកជញ្ជូន" />
                   <img src="assets/projects/sana-create.webp" width="1600" height="860" alt="Creating a delivery plan with sub-purchases" data-alt-km="ការបង្កើតផែនការដឹកជញ្ជូន រួមទាំងការទិញបន្ត" />
@@ -268,15 +253,13 @@
                   <img src="assets/projects/sana-dashboard.webp" width="1600" height="860" alt="Dashboard with stock, trucks, drivers and trip status" data-alt-km="ផ្ទាំងសង្ខេប ស្តុក ឡាន អ្នកបើកបរ និងស្ថានភាពដំណើរ" />
                 </template>
                 <div class="project__main"><h3 id="p6t" data-i18n="p6">Fuel trip order system · Sana</h3><p class="project__desc" data-i18n="p6d">A transport management system for fuel trip orders, from start to finish: business analysis, database design, front-end structure and the back end.</p></div>
-                <ul class="project__tech" aria-label="Tech: Laravel, Vue, SQL, Tailwind"><li tabindex="0" data-name="Laravel"><img src="assets/icons/laravel.svg" alt="" width="18" height="18" loading="lazy" /><span>Laravel</span></li><li tabindex="0" data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li tabindex="0" data-name="SQL"><img src="assets/icons/database.svg" alt="" width="18" height="18" loading="lazy" /><span>SQL</span></li><li tabindex="0" data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
-                <span class="project__role mono" data-i18n="role_full">Full stack</span>
+                <ul class="project__tech" aria-label="Tech: Laravel, Vue, SQL, Tailwind"><li data-name="Laravel"><img src="assets/icons/laravel.svg" alt="" width="18" height="18" loading="lazy" /><span>Laravel</span></li><li data-name="Vue"><img src="assets/icons/vuejs.svg" alt="" width="18" height="18" loading="lazy" /><span>Vue</span></li><li data-name="SQL"><img src="assets/icons/database.svg" alt="" width="18" height="18" loading="lazy" /><span>SQL</span></li><li data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li></ul>
+                <span class="project__role" data-i18n="role_full">Full stack</span>
               </article>
-              <article class="project reveal">
-                <span class="project__no mono">10</span>
-                <button class="project__thumb" type="button" data-icon="sun" aria-labelledby="pvLabel p5t"></button>
+              <article class="project">
                 <div class="project__main"><h3 id="p5t" data-i18n="p5">Agriculture solar system</h3><p class="project__desc" data-i18n="p5d">A web app for a solar-powered agriculture system, built alone in Next.js at the customer’s request.</p></div>
-                <ul class="project__tech" aria-label="Tech: Next.js, React, Tailwind, JavaScript"><li tabindex="0" data-name="Next.js"><img src="assets/icons/nextjs.svg" alt="" width="18" height="18" loading="lazy" /><span>Next.js</span></li><li tabindex="0" data-name="React"><img src="assets/icons/react.svg" alt="" width="18" height="18" loading="lazy" /><span>React</span></li><li tabindex="0" data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li><li tabindex="0" data-name="JavaScript"><img src="assets/icons/javascript.svg" alt="" width="18" height="18" loading="lazy" /><span>JavaScript</span></li></ul>
-                <span class="project__role mono" data-i18n="role_solo">Solo</span>
+                <ul class="project__tech" aria-label="Tech: Next.js, React, Tailwind, JavaScript"><li data-name="Next.js"><img src="assets/icons/nextjs.svg" alt="" width="18" height="18" loading="lazy" /><span>Next.js</span></li><li data-name="React"><img src="assets/icons/react.svg" alt="" width="18" height="18" loading="lazy" /><span>React</span></li><li data-name="Tailwind"><img src="assets/icons/tailwindcss.svg" alt="" width="18" height="18" loading="lazy" /><span>Tailwind</span></li><li data-name="JavaScript"><img src="assets/icons/javascript.svg" alt="" width="18" height="18" loading="lazy" /><span>JavaScript</span></li></ul>
+                <span class="project__role" data-i18n="role_solo">Solo</span>
               </article>
             </div>
           </li>
@@ -287,7 +270,7 @@
     <!-- EDUCATION -->
     <section class="section section--compact" id="education">
       <div class="container">
-        <h2 class="label reveal" data-i18n="l4">03 / Education</h2>
+        <h2 class="label reveal" data-i18n="l4">Education</h2>
         <div class="schools">
           <article class="school reveal">
             <img class="school__logo" src="assets/schools/aeu.png" width="127" height="168" alt="Asia Euro University logo" loading="lazy" />
@@ -318,7 +301,7 @@
     <section class="section section--tint section--map" id="skills">
       <div class="skillmap" id="skillmap">
           <div class="sm-bar">
-            <div class="sm-title"><h2 class="label" data-i18n="l2">04 / Skills</h2></div>
+            <div class="sm-title"><h2 class="label" data-i18n="l2">Skills</h2></div>
             <p class="sm-hint mono" data-i18n="mapHint">Drag to explore · ctrl + scroll to zoom</p>
           </div>
           <div class="sm-viewport is-loading" id="smViewport">
@@ -403,7 +386,7 @@
     <!-- CONTACT -->
     <section class="section contact" id="contact">
       <div class="container">
-        <h2 class="label reveal" data-i18n="l6">05 / Contact</h2>
+        <h2 class="label reveal" data-i18n="l6">Contact</h2>
         <a class="contact__mail reveal" href="mailto:soknhok10@gmail.com">soknhok10@gmail.com</a>
         <a class="contact__phone mono reveal" href="tel:+855969156283">+855 969 156 283</a>
         <ul class="socials reveal">
@@ -434,6 +417,6 @@
       <span>© <span id="year"></span> <span data-i18n="name">Sok Nhok</span></span>    </div>
   </footer>
 
-  <script src="main.js?v=68" defer></script>
+  <script src="main.js?v=69" defer></script>
 </body>
 </html>

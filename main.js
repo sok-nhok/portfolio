@@ -183,17 +183,17 @@
     keyFront: '<i class="k-orange"></i>ផ្នែកខាងមុខ (Front end)',
     keyBack: '<i class="k-blue"></i>ផ្នែកខាងក្រោយ (Back end)',
     keyData: '<i class="k-green"></i>ទិន្នន័យ និងផែនទី',
-    l1: '01 / អំពីខ្ញុំ',
+    l1: 'អំពីខ្ញុំ',
     aboutMore: 'ខ្ញុំធ្វើគម្រោងជាមួយក្រុម តាំងពីដើមដល់ចប់៖ យល់ពីតម្រូវការ រៀបចំរចនាសម្ព័ន្ធ រួចបង្កើតប្រព័ន្ធដែលដំណើរការលឿន មានសុវត្ថិភាព និងអាចពង្រីកបាន ដោយប្រើផ្នែកដែលប្រើឡើងវិញបាន ដើម្បីឲ្យអ្វីៗទាំងអស់ស៊ីសង្វាក់គ្នា។ ខ្ញុំនៅស្ងប់ពេលមានសម្ពាធ ហើយប្រគល់ការងារទាន់ពេល។',
     statement: 'ផ្ដោតលើ Front end ហើយធ្វើ Full stack ជាទម្លាប់។ ខ្ញុំបង្កើតវាម្ដង រួច<span class="hl">ប្រើវាឡើងវិញ</span>គ្រប់ទីកន្លែង។ ខ្ញុំរៀន<span class="hl hl--blue">ឧបករណ៍ថ្មីៗ</span>បានលឿន។',
     photoAlt: 'រូបថតរបស់ ញ៉ុក សុខ',
     place: '<i aria-hidden="true"></i>ភ្នំពេញ · កម្ពុជា',
-    l2: '04 / ជំនាញ', skillCity: 'ទីក្រុងជំនាញ',
+    l2: 'ជំនាញ', skillCity: 'ទីក្រុងជំនាញ',
     mapHint: 'អូសដើម្បីរុករក · ctrl + រំកិល ដើម្បីពង្រីក',
-    l3: '02 / បទពិសោធន៍ និងស្នាដៃ', routeTitle: 'ផ្លូវដែលខ្ញុំបានដើរកន្លងមក',
+    l3: 'បទពិសោធន៍', routeTitle: 'ផ្លូវដែលខ្ញុំបានដើរកន្លងមក',
     dgcWhen: '2023 — បច្ចុប្បន្ន', dgcTitle: 'អ្នកអភិវឌ្ឍន៍គេហទំព័រ', dgcOrg: 'គណៈកម្មាធិការរដ្ឋាភិបាលឌីជីថល (DGC)',
     z1Title: 'អ្នកអភិវឌ្ឍន៍គេហទំព័រ ផ្នែក Back end', z1Org: 'Z1 Flexible Solution · កម្មសិក្សា 3 ខែ បន្ទាប់មកជាបុគ្គលិក 7 ខែ',
-    l4: '03 / ការសិក្សា', eduTitle: 'ការសិក្សា',
+    l4: 'ការសិក្សា', eduTitle: 'ការសិក្សា',
     aeuTitle: 'បរិញ្ញាបត្រវិទ្យាសាស្ត្រកុំព្យូទ័រ', aeuOrg: 'សាកលវិទ្យាល័យ អាស៊ី អឺរ៉ុប',
     pnTitle: 'ការអភិវឌ្ឍគេហទំព័រ', pnOrg: 'Passerelles Numériques Cambodia',    story: 'រឿងរ៉ាវរបស់ខ្ញុំ ↗',
     freeTitle: 'គម្រោងឯករាជ្យ និងគម្រោងផ្ទាល់ខ្លួន',
@@ -222,7 +222,7 @@
     role_frontapi: 'ផ្នែកខាងមុខ · API',
     p10: 'ការកសាងឡើងវិញនូវ Logistics Gateway',
     p10d: 'កសាងឡើងវិញនូវ Logistics Gateway ចាស់ដែលធ្វើពី Windows Forms ឲ្យក្លាយជាកម្មវិធីគេហទំព័រទំព័រតែមួយ (SPA) ដែលដំណើរការលឿន ដោយប្រើ Vue, Pinia និង Tailwind។ វាកាត់បន្ថយការយឺតរបស់ប្រព័ន្ធ លុបចោលលំហូរការងារចាស់ៗដែលស្ទួន និងសម្រួលការងារដឹកជញ្ជូនសំខាន់ៗ ឲ្យដំណើរការពីដើមដល់ចប់បានលឿនជាងមុន។',
-    l6: '05 / ទំនាក់ទំនង',
+    l6: 'ទំនាក់ទំនង',
   };
   const TITLE = { en: 'Sok Nhok — Software Developer', km: 'ញ៉ុក សុខ — អ្នកអភិវឌ្ឍន៍កម្មវិធី' };
   const i18nEls = [...document.querySelectorAll('[data-i18n]')];
@@ -395,7 +395,7 @@
     img.addEventListener('error', done, { once: true });
     return img;
   };
-  document.querySelectorAll('.about__photo img, .school__logo, img.route__logo').forEach(skel);
+  document.querySelectorAll('.about__photo img, .school__logo, img.route__logo, .project__thumb img').forEach(skel);
 
   // Every project shows an icon tile; screenshots live only in its <template> gallery.
   // Clicking a row (or its thumbnail button) expands a screenshot panel right under it, in the
@@ -421,8 +421,7 @@
       r.classList.toggle('is-static', !n);
       if (!n) return;
       const thumb = r.querySelector('.project__thumb');
-      thumb.insertAdjacentHTML('beforeend',
-        `<span class="project__count" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>${n}</span>`);
+      thumb.insertAdjacentHTML('beforeend', `<span class="project__count" aria-hidden="true">1 / ${n}</span>`);
       thumb.dataset.tipEn = `View ${n} screenshots`;
       thumb.dataset.tipKm = `មើលរូបថតអេក្រង់ ${n}`;
     });
