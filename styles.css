@@ -198,6 +198,14 @@ section[id] { scroll-margin-top: 64px; }
 }
 .sm-viewport { position: relative; height: clamp(480px, 78vh, 800px); overflow: hidden; }
 .sm-map { position: absolute; inset: 0; background: var(--paper); font: inherit; z-index: 0; }
+/* full screen: real, or covering the page where the browser can't do it */
+.sm-viewport:fullscreen { height: 100%; background: var(--paper); }
+.sm-viewport.is-full { position: fixed; inset: 0; z-index: 120; height: 100vh; height: 100dvh; background: var(--paper); }
+.sm-viewport:fullscreen .sm-map { --f: 0px; }
+.sm-viewport.is-full .sm-map { --f: 0px; }
+.sm-locked { overflow: hidden; }
+[data-zoom="full"] .sm-full__out, [data-zoom="full"][aria-pressed="true"] .sm-full__in { display: none; }
+[data-zoom="full"][aria-pressed="true"] .sm-full__out { display: inline; }
 .sm-map.maplibregl-map { position: absolute; inset: 0; }   /* MapLibre's CSS sets position: relative */
 .sm-map .maplibregl-canvas { outline: none; }
 .sm-marker { width: 0; height: 0; }
@@ -281,12 +289,13 @@ li:has(.sm-vis input:not(:checked)) .sm-fly span { text-decoration: line-through
 .pin:hover .pin__label, .pin:focus-visible .pin__label, .pin.is-on .pin__label { background: var(--c); color: #fff; }
 .pin.is-on .pin__head { animation: ping 1.6s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 55%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
-.skillmap.is-filtered .pin:not(.is-match) .pin__body { opacity: .25; }
+.skillmap.is-filtered .pin:not(.is-match) .pin__body { opacity: .28; filter: grayscale(.7); }
 /* drop-in */
 .js .skillmap .pin__body { opacity: 0; transform: translateY(-140px); }
 .js .skillmap.is-live .pin__body { animation: drop .8s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--i) * 70ms + 250ms); }
 .js .skillmap.is-live.is-settled .pin__body { animation: none; opacity: 1; transform: none; }
-.js .skillmap.is-live.is-settled.is-filtered .pin:not(.is-match) .pin__body { opacity: .25; }
+.js .skillmap.is-live.is-settled.is-filtered .pin:not(.is-match) .pin__body { opacity: .28; filter: grayscale(.7); }
+.js .skillmap.is-live.is-settled.is-filtered .pin:not(.is-match):hover .pin__body { opacity: .7; filter: none; }
 /* a pin is selected: the others go into low focus (hover brings one back a little) */
 .js .skillmap.is-live.is-settled.has-card .pin:not(.is-on) .pin__body { opacity: .28; filter: grayscale(.7); }
 .js .skillmap.is-live.is-settled.has-card .pin:not(.is-on):hover .pin__body { opacity: .7; filter: none; }

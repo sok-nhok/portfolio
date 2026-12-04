@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
   <link rel="preconnect" href="https://router.project-osrm.org" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Suwannaphum:wght@400;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=70" />
+  <link rel="stylesheet" href="styles.css?v=72" />
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
@@ -338,7 +338,7 @@
             <div class="sm-zoom">
             <button data-zoom="in" aria-label="Zoom in">+</button>
             <button data-zoom="out" aria-label="Zoom out">−</button>
-            <button data-zoom="home" aria-label="Show all skills"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            <button data-zoom="full" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="sm-full__in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="sm-full__out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
             </div>
             <aside class="sm-data" id="smData" aria-label="Map dataset">
               <header class="sm-data__head">
@@ -417,6 +417,6 @@
       <span>© <span id="year"></span> <span data-i18n="name">Sok Nhok</span></span>    </div>
   </footer>
 
-  <script src="main.js?v=69" defer></script>
+  <script src="main.js?v=74" defer></script>
 </body>
 </html>

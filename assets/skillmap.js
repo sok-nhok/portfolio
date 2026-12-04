@@ -14,6 +14,14 @@ const GROUPS = {
   data: { name: 'Data & maps', where: 'Data Park', area: 'Boeung Keng Kang 3', c: '--green', rect: [104.9182, 11.5414, 104.9223, 11.5456] },
   flow: { name: 'Quality & docs', where: 'Quality Hills', area: 'Boeung Keng Kang 2', c: '--violet', rect: [104.9182, 11.5476, 104.9223, 11.5521] },
 };
+// District outlines, traced along the real streets around each district's pins (whole city blocks from
+// OpenStreetMap, © OpenStreetMap contributors). If pins move to another area, trace these again.
+const OUTLINES = {
+  front: [[104.92244,11.54419],[104.92111,11.55287],[104.92348,11.55321],[104.92338,11.55386],[104.92638,11.55429],[104.92647,11.55365],[104.92974,11.55412],[104.92964,11.55306],[104.92879,11.55308],[104.92812,11.54587],[104.92902,11.54585],[104.92902,11.54569],[104.92936,11.54569],[104.92936,11.54511],[104.93012,11.54491],[104.92933,11.54427],[104.92952,11.54415],[104.92951,11.54300],[104.92911,11.54301],[104.92910,11.54265],[104.92917,11.54212],[104.92865,11.54198],[104.92782,11.54189],[104.92791,11.54119],[104.92829,11.54125],[104.92833,11.54094],[104.92825,11.54070],[104.92825,11.54045],[104.92799,11.54041],[104.92792,11.54082],[104.92691,11.54078],[104.92663,11.54089],[104.92664,11.54050],[104.92561,11.54054],[104.92561,11.54153],[104.92548,11.54157],[104.92533,11.54171],[104.92503,11.54169],[104.92526,11.53907],[104.92440,11.53904],[104.92428,11.53907],[104.92394,11.54165],[104.92355,11.54163],[104.92362,11.54119],[104.92334,11.54115],[104.92340,11.54077],[104.92316,11.54074],[104.92294,11.54080],[104.92288,11.54122],[104.92304,11.54124],[104.92301,11.54139],[104.92306,11.54161],[104.92282,11.54160],[104.92252,11.54360],[104.92262,11.54367],[104.92328,11.54371],[104.92321,11.54417],[104.92309,11.54420],[104.92244,11.54419]],
+  back: [[104.92812,11.54587],[104.92879,11.55308],[104.93173,11.55300],[104.93170,11.55257],[104.93221,11.55254],[104.93269,11.55434],[104.93319,11.55438],[104.93329,11.55431],[104.93348,11.55431],[104.93351,11.55322],[104.93364,11.55310],[104.93368,11.55275],[104.93400,11.55276],[104.93398,11.55600],[104.93348,11.55599],[104.93335,11.55632],[104.93487,11.55636],[104.93505,11.55623],[104.93492,11.55610],[104.93489,11.55601],[104.93498,11.55578],[104.93514,11.55579],[104.93519,11.55378],[104.93490,11.55369],[104.93504,11.55350],[104.93505,11.55335],[104.93520,11.55335],[104.93519,11.55276],[104.93528,11.55246],[104.93430,11.54936],[104.93643,11.54941],[104.93552,11.54835],[104.93494,11.54752],[104.93459,11.54694],[104.93416,11.54590],[104.93367,11.54452],[104.93225,11.54502],[104.93177,11.54549],[104.93107,11.54446],[104.93019,11.54477],[104.93000,11.54494],[104.92936,11.54511],[104.92936,11.54569],[104.92902,11.54569],[104.92902,11.54585],[104.92812,11.54587]],
+  data: [[104.91616,11.54395],[104.91612,11.54549],[104.91701,11.54551],[104.91707,11.54575],[104.91738,11.54643],[104.91741,11.54669],[104.91941,11.54677],[104.91943,11.54621],[104.92126,11.54625],[104.92135,11.54564],[104.92208,11.54574],[104.92215,11.54526],[104.92227,11.54528],[104.92244,11.54419],[104.92309,11.54420],[104.92321,11.54417],[104.92328,11.54371],[104.92262,11.54367],[104.92252,11.54360],[104.92293,11.54090],[104.92281,11.54088],[104.92301,11.53961],[104.92117,11.53931],[104.92090,11.54122],[104.91987,11.54118],[104.91984,11.54175],[104.91953,11.54174],[104.91956,11.54063],[104.91740,11.54057],[104.91737,11.54168],[104.91679,11.54167],[104.91673,11.54405],[104.91648,11.54404],[104.91616,11.54395]],
+  flow: [[104.91609,11.54666],[104.91604,11.54859],[104.91672,11.54861],[104.91671,11.54913],[104.91602,11.54911],[104.91601,11.54967],[104.91661,11.54968],[104.91659,11.55023],[104.91599,11.55021],[104.91596,11.55144],[104.91661,11.55146],[104.91657,11.55266],[104.91593,11.55264],[104.91591,11.55326],[104.92017,11.55342],[104.92338,11.55386],[104.92348,11.55321],[104.92111,11.55287],[104.92219,11.54576],[104.92135,11.54564],[104.92126,11.54625],[104.91943,11.54621],[104.91941,11.54677],[104.91609,11.54666]],
+};
 // Khmer text for the map (the page's language switch sets <html lang="km">)
 const KM_GROUPS = {
   front: { name: 'ផ្នែកខាងមុខ', where: 'សង្កាត់ Front-end', area: 'បឹងកេងកង ១' },
@@ -196,30 +204,32 @@ export function initSkillMap({ root: map, reduce, isDark }) {
   const layers = {};
   Object.keys(GROUPS).forEach((g) => {
     const own = feats.filter((f) => f.g === g);
-    const [w, sth, e, n] = GROUPS[g].rect;
-    // An uneven, rounded outline around the district's box (so it reads like a real
-    // neighbourhood, not a rectangle). It always covers the pins; the wobble is seeded
-    // by the group name, so the shape is the same on every visit.
-    const cx = (w + e) / 2, cy = (sth + n) / 2, rx = (e - w) / 2, ry = (n - sth) / 2;
-    const ph = [...g].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7);
-    const poly = [];
-    for (let k = 0; k <= 48; k++) {
-      const t = (k % 48) / 48 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
-      const sq = Math.pow(Math.abs(c) ** 4 + Math.abs(s) ** 4, -0.25);   // squircle: box-like but rounded
-      const wob = 1.05 + 0.04 * Math.sin(3 * t + ph) + 0.025 * Math.sin(5 * t + ph * 1.7) + 0.015 * Math.sin(8 * t + ph * 2.3);
-      poly.push([cx + rx * c * sq * wob, cy + ry * s * sq * wob]);
-    }
+    const [w, , e] = GROUPS[g].rect;
+    const poly = OUTLINES[g];
     const bounds = poly.reduce((b, p) => b.extend(p), new ml.LngLatBounds(poly[0], poly[0]));
     const lab = document.createElement('div');
     lab.className = 'sm-district';
     lab.innerHTML = `<span>${G(g, 'where')}<small>${G(g, 'area')}</small></span>`;
-    const label = new ml.Marker({ element: lab, anchor: 'bottom', offset: [0, -4] }).setLngLat([(w + e) / 2, n]).addTo(lmap);
+    // The name tag sits on the outline's top edge, above the middle of the pins
+    const mid = (w + e) / 2;
+    const top = Math.max(...poly.slice(1).map((q, k) => {
+      const o = poly[k];
+      return (o[0] - mid) * (q[0] - mid) <= 0 && o[0] !== q[0] ? o[1] + (q[1] - o[1]) * (mid - o[0]) / (q[0] - o[0]) : -90;
+    }));
+    const label = new ml.Marker({ element: lab, anchor: 'bottom', offset: [0, -4] }).setLngLat([mid, top]).addTo(lmap);
     layers[g] = { own, poly, bounds, label, on: true };
   });
 
   const districtData = () => ({
     type: 'FeatureCollection',
     features: Object.entries(layers).map(([g, l]) => ({ type: 'Feature', properties: { g, color: css(GROUPS[g].c) }, geometry: { type: 'Polygon', coordinates: [l.poly] } })),
+  });
+
+  // The tint covers everything outside the chosen district: a world-sized polygon with the district cut out
+  const WORLD = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
+  const maskData = () => ({
+    type: 'FeatureCollection',
+    features: districtData().features.map((f) => ({ ...f, geometry: { type: 'Polygon', coordinates: [WORLD, ...f.geometry.coordinates] } })),
   });
 
   // "You are here"
@@ -234,13 +244,14 @@ export function initSkillMap({ root: map, reduce, isDark }) {
     if (!lmap.getLayer('sm-district-fill')) return;
     const on = Object.keys(layers).filter((g) => layers[g].on);
     const filter = ['in', ['get', 'g'], ['literal', on]];
-    // District areas stay hidden on the overview; a filter draws just that one district
+    // District areas stay hidden on the overview; a filter outlines just that one district and tints around it
     const op = (a) => (focusGroup === 'all' ? 0 : ['case', ['==', ['get', 'g'], focusGroup], a, 0]);
     lmap.getSource('sm-districts').setData(districtData());
+    lmap.getSource('sm-mask').setData(maskData());
     lmap.setFilter('sm-district-fill', filter);
     lmap.setFilter('sm-district-line', filter);
-    lmap.setPaintProperty('sm-district-fill', 'fill-opacity', op(isDark() ? 0.16 : 0.11));
-    lmap.setPaintProperty('sm-district-line', 'line-opacity', op(0.75));
+    lmap.setPaintProperty('sm-district-fill', 'fill-opacity', op(isDark() ? 0.28 : 0.22));
+    lmap.setPaintProperty('sm-district-line', 'line-opacity', op(0.95));
   };
   const addOverlays = () => {
     const style = lmap.getStyle();
@@ -255,8 +266,9 @@ export function initSkillMap({ root: map, reduce, isDark }) {
     }
     const beforeId = style.layers.find((l) => l.type === 'symbol')?.id;
     lmap.addSource('sm-districts', { type: 'geojson', data: districtData() });
-    lmap.addLayer({ id: 'sm-district-fill', type: 'fill', source: 'sm-districts', paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0, 'fill-opacity-transition': { duration: 400 } } }, beforeId);
-    lmap.addLayer({ id: 'sm-district-line', type: 'line', source: 'sm-districts', layout: { 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1, 17, 2.5], 'line-opacity': 0, 'line-opacity-transition': { duration: 400 } } }, beforeId);
+    lmap.addSource('sm-mask', { type: 'geojson', data: maskData() });
+    lmap.addLayer({ id: 'sm-district-fill', type: 'fill', source: 'sm-mask', paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0, 'fill-opacity-transition': { duration: 400 } } }, beforeId);
+    lmap.addLayer({ id: 'sm-district-line', type: 'line', source: 'sm-districts', layout: { 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1.8, 17, 4], 'line-opacity': 0, 'line-opacity-transition': { duration: 400 } } }, beforeId);
     lmap.addSource('sm-route', { type: 'geojson', data: lineData(routeLine) });
     lmap.addLayer({ id: 'sm-route-halo', type: 'line', source: 'sm-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': css('--card') || '#fff', 'line-width': 9, 'line-opacity': 0.85 } });
     lmap.addLayer({ id: 'sm-route', type: 'line', source: 'sm-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': routeColor, 'line-width': 5 } });
@@ -408,7 +420,8 @@ export function initSkillMap({ root: map, reduce, isDark }) {
     map.classList.toggle('has-card', !!f);
     // Low-focus mode: everything but the chosen pin (and its district) fades back
     f?.wrap.parentElement?.append(f.wrap);   // draw the chosen pin above its neighbours
-    Object.entries(layers).forEach(([g, l]) => l.label.getElement().classList.toggle('is-dim', !!f && g !== f.g));
+    const active = f ? f.g : focusGroup;
+    Object.entries(layers).forEach(([g, l]) => l.label.getElement().classList.toggle('is-dim', active !== 'all' && g !== active));
     restyle();
     if (!f) { card.hidden = true; clearRoute(); return; }
     fill(f);
@@ -492,8 +505,8 @@ export function initSkillMap({ root: map, reduce, isDark }) {
   const chips = [...map.querySelectorAll('[data-fly]')];
   const focus = (g) => {
     chips.forEach((c) => c.classList.toggle('is-on', c.dataset.fly === g));
-    select(null);
     focusGroup = g;
+    select(null);
     map.classList.toggle('is-filtered', g !== 'all');
     feats.forEach((f) => f.pin.classList.toggle('is-match', f.g === g));
     restyle();
@@ -503,9 +516,30 @@ export function initSkillMap({ root: map, reduce, isDark }) {
   };
   chips.forEach((chip) => chip.addEventListener('click', () => focus(chip.dataset.fly)));
 
+  // Full screen. iPhones can't put an element in real full screen, so there the map just covers the page.
+  const fullBtn = map.querySelector('[data-zoom="full"]');
+  const isFull = () => document.fullscreenElement === vp || vp.classList.contains('is-full');
+  const syncFull = () => {
+    const on = isFull();
+    fullBtn.setAttribute('aria-pressed', on);
+    fullBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    document.documentElement.classList.toggle('sm-locked', vp.classList.contains('is-full'));
+    // nothing to scroll past in full screen, so the plain wheel and one finger move the map
+    lmap.cooperativeGestures[on ? 'disable' : 'enable']();
+  };
+  const coverPage = (on) => { vp.classList.toggle('is-full', on); syncFull(); };
+  const toggleFull = () => {
+    if (document.fullscreenElement === vp) return document.exitFullscreen();
+    if (vp.classList.contains('is-full')) return coverPage(false);
+    if (!vp.requestFullscreen) return coverPage(true);
+    vp.requestFullscreen().catch(() => coverPage(true));
+  };
+  document.addEventListener('fullscreenchange', syncFull);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && vp.classList.contains('is-full')) coverPage(false); });
+
   // Zoom buttons
   map.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.zoom === 'home') return focus('all');
+    if (b.dataset.zoom === 'full') return toggleFull();
     b.dataset.zoom === 'in' ? lmap.zoomIn({ duration: 350 }) : lmap.zoomOut({ duration: 350 });
   }));
 
